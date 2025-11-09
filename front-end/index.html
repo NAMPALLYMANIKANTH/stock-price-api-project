@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Stock Overview — Finnhub (Proxy)</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Decorative animated background (subtle colorful lines) -->
+  <svg class="bg-lines" preserveAspectRatio="none" viewBox="0 0 1200 800" aria-hidden="true">
+    <defs>
+      <linearGradient id="grad" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0%" stop-color="#6ea8fe"/>
+        <stop offset="50%" stop-color="#a66efa"/>
+        <stop offset="100%" stop-color="#ff89d6"/>
+      </linearGradient>
+    </defs>
+    <path class="line" d="M0,200 Q150,100 300,200 T600,200 T900,200 T1200,200" stroke="url(#grad)"/>
+    <path class="line" d="M0,280 Q150,180 300,280 T600,280 T900,280 T1200,280" stroke="url(#grad)"/>
+    <path class="line" d="M0,360 Q150,260 300,360 T600,360 T900,360 T1200,360" stroke="url(#grad)"/>
+    <path class="line" d="M0,440 Q150,340 300,440 T600,440 T900,440 T1200,440" stroke="url(#grad)"/>
+    <path class="line" d="M0,520 Q150,420 300,520 T600,520 T900,520 T1200,520" stroke="url(#grad)"/>
+    <path class="line" d="M0,600 Q150,500 300,600 T600,600 T900,600 T1200,600" stroke="url(#grad)"/>
+  </svg>
+
+  <main class="shell">
+    <header class="top">
+      <h1>Stock Overview</h1>
+      <p class="sub">Type a <strong>company name</strong>. We’ll find the ticker and show key details.</p>
+    </header>
+
+    <section class="search-bar">
+      <div class="search-wrap">
+        <input id="companyInput" type="text" placeholder="e.g., Apple, Microsoft, Tesla" />
+        <!-- the toggle 'X' to clear -->
+        <button id="clearBtn" class="clear-btn" aria-label="Clear search" title="Clear">×</button>
+      </div>
+      <button id="searchBtn" class="btn">Search</button>
+    </section>
+
+    <section id="status" class="status" aria-live="polite"></section>
+
+    <section id="card" class="card hidden">
+      <div class="card-head">
+        <div>
+          <h2 id="companyName">—</h2>
+          <p id="exchangeCurrency" class="muted">—</p>
+        </div>
+        <div class="price">
+          <span id="price">—</span>
+          <span id="change" class="chip">—</span>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="kv"><span>Symbol</span><strong id="symbol">—</strong></div>
+        <div class="kv"><span>Open</span><strong id="open">—</strong></div>
+        <div class="kv"><span>High</span><strong id="high">—</strong></div>
+        <div class="kv"><span>Low</span><strong id="low">—</strong></div>
+        <div class="kv"><span>Prev Close</span><strong id="prevClose">—</strong></div>
+        <div class="kv"><span>Market Cap</span><strong id="marketCap">—</strong></div>
+
+        <!-- NEW fundamental/volume fields -->
+        <div class="kv"><span>Volume</span><strong id="volume">—</strong></div>
+        <div class="kv"><span>P/E</span><strong id="pe">—</strong></div>
+        <div class="kv"><span>PEG</span><strong id="peg">—</strong></div>
+        <div class="kv"><span>ROE</span><strong id="roe">—</strong></div>
+        <div class="kv"><span>P/B</span><strong id="pb">—</strong></div>
+        <div class="kv"><span>D/E</span><strong id="de">—</strong></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Mani — All rights reserved.</p>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
