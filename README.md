@@ -52,6 +52,11 @@ project/
 
 ---
 
+## 📥 Clone the Repository
+```
+git clone https://github.com/maninampally/stock-price-api-project.git
+cd stock-price-api-project
+```
 ## ⚙️ Setup
 
 ### 1) Install dependencies
