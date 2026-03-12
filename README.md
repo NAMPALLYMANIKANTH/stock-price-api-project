@@ -1,4 +1,4 @@
-# 📈 Stock Overview (Finnhub + Node Proxy)
+# 📈 Stock Overview (Finnhub + FastAPI Proxy)
 
 A simple web app to search a **company name**, resolve its **stock symbol**, and view **live price data** and **fundamental metrics**.
 
@@ -16,7 +16,7 @@ The system will automatically:
    - D/E (Debt-to-Equity)
 
 Your **API key never touches the browser**.  
-The frontend requests data **through a secure Node.js backend proxy**, so it’s safe to host or publish publicly.
+The frontend requests data **through a secure FastAPI backend proxy**, so it's safe to host or publish publicly.
 
 ---
 
@@ -33,21 +33,23 @@ The frontend requests data **through a secure Node.js backend proxy**, so it’s
 
 ## 🗂️ Project Structure
 ```
-project/
-├─ server.js              
-├─ package.json
-├─ .env                   
+stock-price-api-project/
+├─ .env                     # API key & port (not committed)
 ├─ .gitignore
+├─ README.md
+├─ backend/
+│  ├─ main.py              # FastAPI server (API + static files)
+│  └─ requirements.txt     # Python dependencies
 └─ front-end/
-   ├─ index.html          
-   ├─ app.js              
-   └─ styles.css          
+   ├─ index.html
+   ├─ app.js
+   └─ styles.css
 ```
 
 ---
 
 ## 🔧 Requirements
-- Node.js **18+**
+- **Python 3.10+**
 - Finnhub API key (free tier is fine)
 
 ---
@@ -59,36 +61,33 @@ cd stock-price-api-project
 ```
 ## ⚙️ Setup
 
-### 1) Install dependencies
+### 1) Install Python dependencies
 ```bash
-npm install
+cd backend
+pip install -r requirements.txt
 ```
 
-### 2) Create `.env` (same folder as server.js)
+### 2) Create `.env` in the project root
 ```
 FINNHUB_KEY=YOUR_FINNHUB_API_KEY
 PORT=8787
 ```
 
-### 3) Start backend
+### 3) Start the app
 ```bash
-npm start
+python main.py
 ```
 
-Backend runs at:
+The app runs at:
 ```
 http://localhost:8787
 ```
 
-### 4) Open the frontend
+FastAPI serves both the **API** and the **frontend** from a single server — no separate static server needed.
 
-Use a static server (easiest: **VS Code Live Server**):
-
-Right-click `front-end/index.html` → **Open With Live Server**
-
-Make sure in `front-end/app.js`:
-```js
-const API_BASE = "http://localhost:8787";
+Auto-generated API docs available at:
+```
+http://localhost:8787/docs
 ```
 
 ---
